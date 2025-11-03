@@ -1,0 +1,147 @@
+#include <iostream>
+using namespace std;
+
+struct Node
+{
+    int data;
+    Node *next;
+};
+
+class LinkedList
+{
+private:
+    Node *head;
+
+public:
+    LinkedList()
+    {
+        head = NULL;
+    }
+
+    void insertAtBeginning(int data)
+    {
+        Node *newNode = new Node;
+        newNode->data = data;
+        newNode->next = head;
+        head = newNode;
+        cout << "Node " << data << " inserted at beginning." << endl;
+    }
+
+    void insertAtEnd(int data)
+    {
+        Node *newNode = new Node;
+        newNode->data = data;
+        newNode->next = NULL;
+
+        if (head == NULL)
+        {
+            head = newNode;
+        }
+        else
+        {
+            Node *temp = head;
+            while (temp->next != NULL)
+            {
+                temp = temp->next;
+            }
+            temp->next = newNode;
+        }
+        cout << "Node " << data << " inserted at end." << endl;
+    }
+
+    void display()
+    {
+        if (head == NULL)
+        {
+            cout << "List is empty." << endl;
+            return;
+        }
+        Node *temp = head;
+        cout << "Linked List: ";
+        while (temp != NULL)
+        {
+            cout << temp->data << "->";
+            temp = temp->next;
+        }
+        cout << "NULL" << endl;
+    }
+
+    void deleteFromBeginning()
+    {
+        if (head == NULL)
+        {
+            cout << "List is empty." << endl;
+            return;
+        }
+        Node *temp = head;
+        head = head->next;
+        cout << "Node " << temp->data << " deleted from beginning." << endl;
+        delete temp;
+    }
+
+    void deleteFromEnd()
+    {
+        if (head == NULL)
+        {
+            cout << "List is empty." << endl;
+            return;
+        }
+        if (head->next == NULL)
+        {
+            cout << "Node " << head->data << " deleted." << endl;
+            delete head;
+            head = NULL;
+            return;
+        }
+        Node *temp = head;
+        while (temp->next->next != NULL)
+        {
+            temp = temp->next;
+        }
+        cout << "Node " << temp->next->data << " deleted from end." << endl;
+        delete temp->next;
+        temp->next = NULL;
+    }
+};
+
+int main()
+{
+    LinkedList list;
+    int choice, data;
+
+    do
+    {
+        cout << "\n1. Insert at Beginning\n2. Insert at End\n3. Delete from Beginning\n4. Delete from End\n5. Display\n0. Exit\nEnter choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+        case 1:
+            cout << "Enter data: ";
+            cin >> data;
+            list.insertAtBeginning(data);
+            break;
+        case 2:
+            cout << "Enter data: ";
+            cin >> data;
+            list.insertAtEnd(data);
+            break;
+        case 3:
+            list.deleteFromBeginning();
+            break;
+        case 4:
+            list.deleteFromEnd();
+            break;
+        case 5:
+            list.display();
+            break;
+        case 0:
+            cout << "Exiting program." << endl;
+            break;
+        default:
+            cout << "Invalid choice." << endl;
+        }
+    } while (choice != 0);
+
+    return 0;
+}
