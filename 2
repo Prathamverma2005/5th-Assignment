@@ -1,0 +1,112 @@
+#include <iostream>
+using namespace std;
+
+class Node
+{
+public:
+    int data;
+    Node *next;
+    Node(int val)
+    {
+        data = val;
+        next = NULL;
+    }
+};
+
+class LinkedList
+{
+private:
+    Node *head;
+
+public:
+    LinkedList()
+    {
+        head = new Node(1);
+        head->next = new Node(2);
+        head->next->next = new Node(1);
+        head->next->next->next = new Node(2);
+        head->next->next->next->next = new Node(1);
+        head->next->next->next->next->next = new Node(3);
+        head->next->next->next->next->next->next = new Node(1);
+    }
+
+    void printList()
+    {
+        Node *temp = head;
+        if (temp == NULL)
+        {
+            cout << "LIst is Empty" << endl;
+            return;
+        }
+        while (temp != NULL)
+        {
+            cout << temp->data;
+            if (temp->next != NULL)
+                cout << "->";
+            temp = temp->next;
+        }
+        cout << endl;
+    }
+
+    int count(int key)
+    {
+        int cnt = 0;
+        Node *temp = head;
+        while (temp != NULL)
+        {
+            if (temp->data == key)
+                cnt++;
+            temp = temp->next;
+        }
+        return cnt;
+    }
+
+    void deleteAll(int key)
+    {
+        Node *current = head;
+        Node *prev = NULL;
+
+        while (current != NULL)
+        {
+            if (current->data == key)
+            {
+                Node *toDelete = current;
+                if (prev == NULL)
+                {
+                    head = current->next;
+                    current = head;
+                }
+                else
+                {
+                    prev->next = current->next;
+                    current = current->next;
+                }
+                delete toDelete;
+            }
+            else
+            {
+                prev = current;
+                current = current->next;
+            }
+        }
+    }
+};
+
+int main()
+{
+    LinkedList list;
+
+    cout << "Input List: ";
+    list.printList();
+
+    int key = 2;
+
+    int cnt = list.count(key);
+    cout << "Count: " << cnt << endl;
+
+    list.deleteAll(key);
+    cout << "Updated Linked List: ";
+    list.printList();
+
+    return 0;
+}
